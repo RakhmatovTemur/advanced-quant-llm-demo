@@ -93,7 +93,7 @@ The project's 3,560 coded paragraphs (45 acts, 1989–2026) are coded again for 
 local LLM, embeddings, a decision model and (optionally) Claude Haiku. The notebook then measures agreement with the
 project's codes (Cohen's κ) and runs a logit: do acts adopted after a lethal threat to the regime stress loyalty and ideology more?
 
-- `data/`: the corpus (English translations of the acts, from [lex.uz](https://lex.uz)), the codebook, the project's codes, and the list of events.
+- `data/`: the corpus (English translations of the acts, from [lex.uz](https://lex.uz)), the project's codes, and the list of events.
   The translations are machine-made research aids: check the original before quoting.
 - `codes/`: saved runs, so the notebook runs in under a minute instead of about 13. A cell loads its saved run if there is one;
   delete the file to run that coder live (the local LLM takes about 10 minutes for all paragraphs).
@@ -101,13 +101,14 @@ project's codes (Cohen's κ) and runs a logit: do acts adopted after a lethal th
 
 ### Claude Haiku (optional, paid)
 
-Section 4 sends every paragraph and the full codebook to Claude Haiku through the Anthropic API. Skip its three code
-cells and the rest of the notebook still runs.
+Section 4 is the local LLM of section 1 again, with the same question and the same YES/NO answer, but the model is
+Claude Haiku on Anthropic's servers. The only differences are the API key and the bill. Skip its three code cells and
+the rest of the notebook still runs.
 
 1. Get an API key at [console.anthropic.com](https://console.anthropic.com) and put it in your shell, never in the notebook:
    ```bash
    export ANTHROPIC_API_KEY=...    # then start jupyter lab from this same terminal
    ```
-2. Run the single-paragraph cell first. It costs a fraction of a cent and checks the key.
-3. The full run: about **$0.25–0.70** and a few minutes (an estimate). Results are saved to `codes/haiku.pkl`;
+2. Run the six-example cell first. It costs a fraction of a cent and checks the key.
+3. The full run: about **$0.10** and a few minutes (an estimate). Results are saved to `codes/haiku.pkl`;
    if some requests fail, rerunning the cell sends only those.

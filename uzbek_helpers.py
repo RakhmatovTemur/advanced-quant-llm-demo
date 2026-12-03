@@ -17,7 +17,7 @@ import statsmodels.formula.api as smf
 from helpers import PALETTE, INK, INK2, GRID, _short  # same chart style as the first notebook
 
 __all__ = ["split_paragraphs", "load_units", "load_events", "warm_up", "cached", "run_parallel",
-           "haiku_cost", "plot_similarity", "agreement", "plot_agreement", "after_event",
+           "plot_similarity", "agreement", "plot_agreement", "after_event",
            "plot_timeline", "same_test", "plot_odds"]
 
 DATA, CACHE = Path("data"), Path("codes")
@@ -128,16 +128,6 @@ def run_parallel(fn, items, workers=1, name=None):
     elif path:
         print(f"{name}: {len(items):,} done in {(time.time() - t) / 60:.1f} min · saved to {path}")
     return out
-
-
-PRICE = {"input_tokens": 0.10, "cache_creation_input_tokens": 0.125, "cache_read_input_tokens": 0.01, "output_tokens": 0.50}  # Haiku 5.5, $ per million
-
-
-def haiku_cost(usages):
-    """Dollar cost of a list of response.usage dicts (Haiku 5.5 rates, prompts ≤100k tokens)."""
-    tok = {k: sum(u.get(k) or 0 for u in usages if u) for k in PRICE}
-    print("tokens:", {k.replace("_input_tokens", "").replace("_tokens", ""): f"{v:,}" for k, v in tok.items()})
-    return round(sum(PRICE[k] * v for k, v in tok.items()) / 1e6, 3)
 
 
 # ---------- agreement ----------
