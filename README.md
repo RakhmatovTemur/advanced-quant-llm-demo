@@ -10,7 +10,8 @@ free, offline once downloaded, and no data leaves the machine. One optional sect
 
 ## Setup (once)
 
-You need about 7 GB of free disk and 8 GB of RAM (16 GB is more comfortable).
+You need about 8 GB of free disk (models ≈ 6 GB, Python packages ≈ 1.5 GB) and 16 GB of RAM is best:
+the four models together take about 7 GB of memory. Notebook 2 alone needs about 4.5 GB.
 
 ### 1. Install Ollama
 
@@ -65,7 +66,8 @@ Open a notebook, choose the **LLM demo** kernel, and run the first cell. It load
 After that the local sections need no internet.
 
 The two settings keep all four models in memory for two hours, so nothing reloads in the middle of class.
-Plain `ollama serve` (or just the running app) also works; the first call to each model is then slower.
+Plain `ollama serve` (or just the running app) also works, and is the better choice with 8 GB of RAM: models then load
+when needed, and the first call to each one is slower.
 
 | Problem | Fix |
 |---|---|
