@@ -1,0 +1,11 @@
+ollama
+numpy
+pandas
+statsmodels
+matplotlib
+torch
+transformers
+scikit-learn
+anthropic
+ipykernel
+jupyterlab
